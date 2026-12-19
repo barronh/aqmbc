@@ -30,7 +30,8 @@ AROCN2ALKJ = 1.39 * (0.999 * (ocpo[:]) * 0.012 + 0.5 * 0.01075 * dst1[:] * 0.029
 AROCN2ALKJ.units = 'micrograms/m**3'
 AROCN2OXY8I = 2.17* (0.001 * (ocpi[:]) * 0.012) * airdens / 0.0289628 * 1e9
 AROCN2OXY8I.units = 'micrograms/m**3'
-AROCN2OXY8J = 2.17* (0.999 * (ocpi[:]) * 0.012 + 0.5 * 0.01075 * dst1[:] * 0.029) * airdens / 0.0289628 * 1e9
+# Retain both hydrophilic POA and aromatic SOA contributions
+AROCN2OXY8J = (2.17 * (0.999 * ocpi[:] * 0.012 + 0.5 * 0.01075 * dst1[:] * 0.029) + asoan[:] * 0.15) * airdens / 0.0289628 * 1e9
 AROCN2OXY8J.units = 'micrograms/m**3'
 # Other species
 AMGJ = (0.0368 * sala[:] * 0.0314) * airdens / 0.0289628 * 1e9
@@ -80,8 +81,6 @@ AHOMJ.units = 'micrograms/m**3'
 AELHOMJ =  (tsoa0[:] * 0.15) * airdens / 0.0289628 * 1e9
 AELHOMJ.units = 'micrograms/m**3'
 # Match CRACMM species of C* and OM/OC
-AROCN2OXY8J = (asoan[:] * 0.15) * airdens / 0.0289628 * 1e9
-AROCN2OXY8J.units = 'micrograms/m**3'
 AROCP0OXY4J = (asoa1[:] * 0.15) * airdens / 0.0289628 * 1e9
 AROCP0OXY4J.units = 'micrograms/m**3'
 AROCP1OXY3J = (asoa2[:] * 0.15) * airdens / 0.0289628 * 1e9
