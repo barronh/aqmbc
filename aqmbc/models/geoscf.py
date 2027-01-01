@@ -227,7 +227,6 @@ def download_window_opendap(
     import time
     from ..options import getmetaf
 
-    sleep = 60
     dates = pd.to_datetime(dates)
     metaf = getmetaf(bctype='bcon', gdnam=gdnam, gdpath=gdpath)
     lonp = metaf.variables['longitude']
